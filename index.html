@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AegisCredit AI — Smarter Credit Decisions Powered by AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-glow glow-top-left" aria-hidden="true"></div>
+  <div class="ambient-glow glow-bottom-right" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="topNavbar">
+    <div class="container nav-inner">
+      <a href="#landing" class="brand" data-nav="landing">
+        <span class="brand-mark">
+          <i data-lucide="shield-check"></i>
+        </span>
+        <span class="brand-text">Aegis<span>Credit</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <button type="button" class="nav-link active" data-section="landing">Overview</button>
+        <button type="button" class="nav-link" data-section="dashboard">Dashboard</button>
+        <button type="button" class="nav-link" data-section="assess">Assess Risk</button>
+        <button type="button" class="nav-link" data-section="history">History</button>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="api-status" id="apiStatusBadge" title="Backend Connection Status">
+          <span class="status-dot" id="apiStatusDot"></span>
+          <span id="apiStatusText">Checking API...</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="navGetStartedBtn">
+          Get Started
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- A. LANDING PAGE -->
+    <section id="section-landing" class="page-section active">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill-badge">
+            <i data-lucide="sparkles"></i>
+            <span>Calibrated XGBoost Credit Intelligence</span>
+          </div>
+          <h1 class="hero-title">Smarter Credit Decisions Powered by AI.</h1>
+          <p class="hero-subtitle">
+            Evaluate borrower default risk with probability-calibrated machine learning. Combine income,
+            debt ratios, loan grades, and bureau history into transparent, consistent underwriting
+            insights.
+          </p>
+          <div class="hero-cta-group">
+            <button type="button" class="btn btn-primary" id="heroGetStartedBtn">
+              <span>Get Started</span>
+              <i data-lucide="arrow-right"></i>
+            </button>
+            <button type="button" class="btn btn-secondary" id="heroExploreDashboardBtn">
+              <i data-lucide="bar-chart-3"></i>
+              <span>Explore Dashboard</span>
+            </button>
+          </div>
+          <div class="hero-metrics-strip">
+            <div class="mini-stat">
+              <strong>11</strong>
+              <span>Verified Input Signals</span>
+            </div>
+            <div class="mini-divider"></div>
+            <div class="mini-stat">
+              <strong>Sigmoid</strong>
+              <span>Probability Calibration</span>
+            </div>
+            <div class="mini-divider"></div>
+            <div class="mini-stat">
+              <strong>Real-Time</strong>
+              <span>FastAPI Inference</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card hero-preview-card">
+          <div class="preview-header">
+            <div>
+              <span class="eyebrow">Underwriting Engine</span>
+              <h3>Risk Calibration Snapshot</h3>
+            </div>
+            <span class="badge badge-low">Live Pipeline</span>
+          </div>
+          <div class="preview-bars">
+            <div class="preview-row">
+              <div class="preview-label">
+                <span>Numerical Imputation &amp; Ratios</span>
+                <span>Median Imputer</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill fill-cyan" style="width: 88%;"></div>
+              </div>
+            </div>
+            <div class="preview-row">
+              <div class="preview-label">
+                <span>Categorical Grade &amp; Intent</span>
+                <span>One-Hot Encoded</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill fill-blue" style="width: 92%;"></div>
+              </div>
+            </div>
+            <div class="preview-row">
+              <div class="preview-label">
+                <span>Tuned XGBoost + Sigmoid Calibration</span>
+                <span>Class 1 = Default</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill fill-violet" style="width: 95%;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="preview-footer-note">
+            <i data-lucide="lock"></i>
+            <span>Predictions are computed directly by your fitted <code>credit_risk_model.pkl</code> pipeline.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features Section -->
+      <div class="container section-block">
+        <div class="section-heading">
+          <span class="eyebrow">Platform Capabilities</span>
+          <h2>Engineered for Modern Credit Risk Teams</h2>
+          <p>Structured underwriting workflows built around your trained machine learning pipeline.</p>
+        </div>
+        <div class="features-grid">
+          <article class="glass-card feature-card">
+            <div class="icon-box icon-cyan">
+              <i data-lucide="gauge"></i>
+            </div>
+            <h3>Calibrated Default Probabilities</h3>
+            <p>
+              Returns well-calibrated default and non-default probabilities via sigmoid calibration
+              rather than uncalibrated raw scores.
+            </p>
+          </article>
+          <article class="glass-card feature-card">
+            <div class="icon-box icon-blue">
+              <i data-lucide="layers"></i>
+            </div>
+            <h3>End-to-End Pipeline Integrity</h3>
+            <p>
+              Feeds validated Pandas DataFrames directly into your serialized scikit-learn and XGBoost
+              pipeline without altering preprocessing.
+            </p>
+          </article>
+          <article class="glass-card feature-card">
+            <div class="icon-box icon-violet">
+              <i data-lucide="line-chart"></i>
+            </div>
+            <h3>Portfolio Analytics &amp; Audit Trail</h3>
+            <p>
+              Tracks total evaluations, low-vs-high risk counts, average default probability, and
+              searchable local assessment history.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- How It Works Section -->
+      <div class="container section-block">
+        <div class="section-heading">
+          <span class="eyebrow">Workflow</span>
+          <h2>How It Works</h2>
+          <p>From applicant data entry to calibrated risk classification in three clear steps.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="glass-card step-card">
+            <span class="step-num">01</span>
+            <h3>Enter Applicant &amp; Loan Data</h3>
+            <p>
+              Complete the structured form covering personal profile, loan terms, and credit history
+              with real-time validation.
+            </p>
+          </div>
+          <div class="glass-card step-card">
+            <span class="step-num">02</span>
+            <h3>FastAPI DataFrame Inference</h3>
+            <p>
+              The backend validates the payload with Pydantic, builds a DataFrame, and runs
+              <code>predict_proba()</code> and <code>predict()</code>.
+            </p>
+          </div>
+          <div class="glass-card step-card">
+            <span class="step-num">03</span>
+            <h3>Review &amp; Log Risk Decision</h3>
+            <p>
+              Inspect the probability gauge, applicant summary, and risk factors while updating your
+              dashboard and history log.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B. DASHBOARD SECTION -->
+    <section id="section-dashboard" class="page-section">
+      <div class="container">
+        <div class="page-header-row">
+          <div>
+            <span class="eyebrow">Portfolio Overview</span>
+            <h2>Credit Risk Dashboard</h2>
+            <p class="page-subtitle">Live metrics computed strictly from your recorded prediction history.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-primary" data-go-assess>
+              <i data-lucide="plus"></i>
+              <span>New Assessment</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 KPI Cards -->
+        <div class="kpi-grid">
+          <div class="glass-card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Total Predictions</span>
+              <span class="kpi-icon icon-blue"><i data-lucide="file-check-2"></i></span>
+            </div>
+            <div class="kpi-value" id="kpiTotalPredictions">0</div>
+            <div class="kpi-meta">Recorded assessments</div>
+          </div>
+
+          <div class="glass-card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Low-Risk Applicants</span>
+              <span class="kpi-icon icon-low"><i data-lucide="shield-check"></i></span>
+            </div>
+            <div class="kpi-value text-low" id="kpiLowRisk">0</div>
+            <div class="kpi-meta" id="kpiLowRiskPct">0.0% of total</div>
+          </div>
+
+          <div class="glass-card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">High-Risk Applicants</span>
+              <span class="kpi-icon icon-high"><i data-lucide="alert-triangle"></i></span>
+            </div>
+            <div class="kpi-value text-high" id="kpiHighRisk">0</div>
+            <div class="kpi-meta" id="kpiHighRiskPct">0.0% of total</div>
+          </div>
+
+          <div class="glass-card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Avg. Default Probability</span>
+              <span class="kpi-icon icon-violet"><i data-lucide="percent"></i></span>
+            </div>
+            <div class="kpi-value" id="kpiAvgDefaultProb">0.0%</div>
+            <div class="kpi-meta">Mean calibrated default risk</div>
+          </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="charts-grid">
+          <div class="glass-card chart-card">
+            <div class="card-header-inline">
+              <div>
+                <h3>Risk Distribution</h3>
+                <p class="card-sub">Low Risk vs. High Risk breakdown</p>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="riskDistributionChart"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-card chart-card">
+            <div class="card-header-inline">
+              <div>
+                <h3>Default Probability Trend</h3>
+                <p class="card-sub">Recent applicant default probabilities (%)</p>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="probabilityTrendChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Prediction History Preview -->
+        <div class="glass-card table-card">
+          <div class="card-header-inline">
+            <div>
+              <h3>Recent Prediction History</h3>
+              <p class="card-sub">Latest credit risk evaluations</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="dashboardViewAllHistoryBtn">
+              <span>View All History</span>
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </div>
+          <div class="table-responsive" id="dashboardRecentContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C & D. PREDICTION FORM + RESULT SECTION -->
+    <section id="section-assess" class="page-section">
+      <div class="container">
+        <div class="page-header-row">
+          <div>
+            <span class="eyebrow">Underwriting Assessment</span>
+            <h2>Credit Risk Prediction</h2>
+            <p class="page-subtitle">
+              Provide verified applicant, loan, and credit bureau parameters to estimate default risk.
+            </p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="fillSampleLowBtn">Sample Low-Risk</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="fillSampleHighBtn">Sample High-Risk</button>
+          </div>
+        </div>
+
+        <div class="assess-layout">
+          <!-- C. Form -->
+          <form id="predictionForm" class="glass-card form-card" novalidate>
+            <div id="formErrorBanner" class="alert-banner hidden" role="alert"></div>
+
+            <!-- PERSONAL INFORMATION -->
+            <div class="form-group-block">
+              <div class="group-title">
+                <i data-lucide="user"></i>
+                <span>PERSONAL INFORMATION</span>
+              </div>
+              <div class="fields-grid-3">
+                <div class="field-item">
+                  <label for="person_age">Age (years)</label>
+                  <input
+                    type="number"
+                    id="person_age"
+                    name="person_age"
+                    step="1"
+                    min="18"
+                    max="120"
+                    placeholder="e.g., 28"
+                    required
+                  />
+                  <small class="field-error" data-error-for="person_age"></small>
+                </div>
+
+                <div class="field-item">
+                  <label for="person_income">Annual Income ($)</label>
+                  <input
+                    type="number"
+                    id="person_income"
+                    name="person_income"
+                    step="100"
+                    min="1"
+                    max="100000000"
+                    placeholder="e.g., 65000"
+                    required
+                  />
+                  <small class="field-error" data-error-for="person_income"></small>
+                </div>
+
+                <div class="field-item">
+                  <label for="person_emp_length">Employment Length (years)</label>
+                  <input
+                    type="number"
+                    id="person_emp_length"
+                    name="person_emp_length"
+                    step="0.5"
+                    min="0"
+                    max="80"
+                    placeholder="e.g., 5"
+                    required
+                  />
+                  <small class="field-error" data-error-for="person_emp_length"></small>
+                </div>
+              </div>
+            </div>
+
+            <!-- LOAN INFORMATION -->
+            <div class="form-group-block">
+              <div class="group-title">
+                <i data-lucide="landmark"></i>
+                <span>LOAN INFORMATION</span>
+              </div>
+              <div class="fields-grid-3">
+                <div class="field-item">
+                  <label for="loan_amnt">Loan Amount ($)</label>
+                  <input
+                    type="number"
+                    id="loan_amnt"
+                    name="loan_amnt"
+                    step="100"
+                    min="1"
+                    max="10000000"
+                    placeholder="e.g., 12000"
+                    required
+                  />
+                  <small class="field-error" data-error-for="loan_amnt"></small>
+                </div>
+
+                <div class="field-item">
+                  <label for="loan_int_rate">Interest Rate (%)</label>
+                  <input
+                    type="number"
+                    id="loan_int_rate"
+                    name="loan_int_rate"
+                    step="0.01"
+                    min="0"
+                    max="100"
+                    placeholder="e.g., 10.65"
+                    required
+                  />
+                  <small class="field-error" data-error-for="loan_int_rate"></small>
+                </div>
+
+                <div class="field-item">
+                  <label for="loan_intent">Loan Intent</label>
+                  <select id="loan_intent" name="loan_intent" required>
+                    <option value="">Select intent</option>
+                    <option value="DEBTCONSOLIDATION">DEBTCONSOLIDATION</option>
+                    <option value="EDUCATION">EDUCATION</option>
+                    <option value="HOMEIMPROVEMENT">HOMEIMPROVEMENT</option>
+                    <option value="MEDICAL">MEDICAL</option>
+                    <option value="PERSONAL">PERSONAL</option>
+                    <option value="VENTURE">VENTURE</option>
+                  </select>
+                  <small class="field-error" data-error-for="loan_intent"></small>
+                </div>
+
+                <div class="field-item">
+                  <label for="loan_grade">Loan Grade</label>
+                  <select id="loan_grade" name="loan_grade" required>
+                    <option value="">Select grade</option>
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="D">D</option>
+                    <option value="E">E</option>
+                    <option value="F">F</option>
+                    <option value="G">G</option>
+                  </select>
+                  <small class="field-error" data-error-for="loan_grade"></small>
+                </div>
+
+                <div class="field-item">
+                  <label for="person_home_ownership">Home Ownership</label>
+                  <select id="person_home_ownership" name="person_home_ownership" required>
+                    <option value="">Select ownership</option>
+                    <option value="MORTGAGE">MORTGAGE</option>
+                    <option value="OTHER">OTHER</option>
+                    <option value="OWN">OWN</option>
+                    <option value="RENT">RENT</option>
+                  </select>
+                  <small class="field-error" data-error-for="person_home_ownership"></small>
+                </div>
+              </div>
+            </div>
+
+            <!-- CREDIT HISTORY -->
+            <div class="form-group-block">
+              <div class="group-title">
+                <i data-lucide="history"></i>
+                <span>CREDIT HISTORY</span>
+              </div>
+              <div class="fields-grid-3">
+                <div class="field-item">
+                  <label for="cb_person_cred_hist_length">Credit History Length (years)</label>
+                  <input
+                    type="number"
+                    id="cb_person_cred_hist_length"
+                    name="cb_person_cred_hist_length"
+                    step="1"
+                    min="0"
+                    max="100"
+                    placeholder="e.g., 6"
+                    required
+                  />
+                  <small class="field-error" data-error-for="cb_person_cred_hist_length"></small>
+                </div>
+
+                <div class="field-item">
+                  <label for="cb_person_default_on_file">Previous Default on File</label>
+                  <select id="cb_person_default_on_file" name="cb_person_default_on_file" required>
+                    <option value="">Select status</option>
+                    <option value="N">N (No Previous Default)</option>
+                    <option value="Y">Y (Previous Default on File)</option>
+                  </select>
+                  <small class="field-error" data-error-for="cb_person_default_on_file"></small>
+                </div>
+
+                <div class="field-item">
+                  <div class="label-with-action">
+                    <label for="loan_percent_income">Loan % of Income (Ratio)</label>
+                    <button type="button" class="link-btn" id="calcLoanPctBtn" title="Calculate Loan Amount / Annual Income">
+                      Auto-calc
+                    </button>
+                  </div>
+                  <input
+                    type="number"
+                    id="loan_percent_income"
+                    name="loan_percent_income"
+                    step="0.01"
+                    min="0"
+                    max="5"
+                    placeholder="e.g., 0.18"
+                    required
+                  />
+                  <small class="field-error" data-error-for="loan_percent_income"></small>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-submit-bar">
+              <button type="submit" class="btn btn-primary btn-lg" id="predictSubmitBtn">
+                <span class="spinner hidden" id="predictSpinner"></span>
+                <i data-lucide="cpu" id="predictBtnIcon"></i>
+                <span id="predictBtnText">Predict Credit Risk</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- D. PREDICTION RESULT PANEL -->
+          <aside class="glass-card result-card" id="resultCard" aria-live="polite">
+            <div id="resultEmptyState" class="result-empty">
+              <div class="empty-icon-ring">
+                <i data-lucide="activity"></i>
+              </div>
+              <h3>Awaiting Assessment</h3>
+              <p>
+                Submit the applicant form to compute the calibrated loan default probability and
+                risk classification.
+              </p>
+            </div>
+
+            <div id="resultContent" class="result-content hidden">
+              <div class="result-top-row">
+                <span class="eyebrow">Model Output</span>
+                <span class="badge" id="resultStatusBadge">Low Risk</span>
+              </div>
+
+              <h3 class="result-risk-heading" id="resultRiskLevel">Low Risk</h3>
+
+              <!-- Circular Probability Indicator -->
+              <div class="gauge-container">
+                <div class="circular-gauge" id="circularGauge" style="--prob: 0%; --gauge-color: #10b981;">
+                  <div class="gauge-inner">
+                    <span class="gauge-value" id="gaugePercentText">0.0%</span>
+                    <span class="gauge-caption">Default Prob.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="prob-split-grid">
+                <div class="prob-box">
+                  <span>Default (Class 1)</span>
+                  <strong id="defaultProbValue">0.00%</strong>
+                </div>
+                <div class="prob-box">
+                  <span>Non-Default (Class 0)</span>
+                  <strong id="nonDefaultProbValue">0.00%</strong>
+                </div>
+              </div>
+
+              <div class="result-explanation-box">
+                <h4>Prediction Explanation</h4>
+                <p id="resultExplanationText"></p>
+              </div>
+
+              <div class="result-summary-box">
+                <h4>Applicant Summary</h4>
+                <dl class="summary-list" id="resultSummaryList"></dl>
+              </div>
+
+              <button type="button" class="btn btn-secondary btn-block" id="predictAnotherBtn">
+                <i data-lucide="rotate-ccw"></i>
+                <span>Predict Another Applicant</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. PREDICTION HISTORY SECTION -->
+    <section id="section-history" class="page-section">
+      <div class="container">
+        <div class="page-header-row">
+          <div>
+            <span class="eyebrow">Audit Log</span>
+            <h2>Prediction History</h2>
+            <p class="page-subtitle">Stored locally in your browser via <code>localStorage</code>.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-danger-outline" id="clearHistoryBtn">
+              <i data-lucide="trash-2"></i>
+              <span>Clear History</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="glass-card table-card">
+          <div class="history-toolbar">
+            <div class="search-box">
+              <i data-lucide="search"></i>
+              <input
+                type="search"
+                id="historySearchInput"
+                placeholder="Search by loan intent, grade, ownership, or risk..."
+                aria-label="Search prediction history"
+              />
+            </div>
+
+            <div class="filter-pills" id="historyFilterPills" role="group" aria-label="Filter by risk">
+              <button type="button" class="filter-pill active" data-filter="ALL">All</button>
+              <button type="button" class="filter-pill" data-filter="Low Risk">Low Risk</button>
+              <button type="button" class="filter-pill" data-filter="High Risk">High Risk</button>
+            </div>
+          </div>
+
+          <div class="table-responsive" id="historyTableContainer"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark sm">
+          <i data-lucide="shield-check"></i>
+        </span>
+        <span>AegisCredit AI</span>
+      </div>
+      <p class="footer-note">
+        Calibrated XGBoost Credit Risk Underwriting System · Built with HTML, CSS, Vanilla JS &amp; FastAPI.
+      </p>
+    </div>
+  </footer>
+
+  <script src="Script.js"></script>
+</body>
+</html>
