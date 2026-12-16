@@ -1,4 +1,4 @@
-const API_BASE_URL = "https://credit-risk-ml-system-jv7i.onrender.com";
+const API_BASE_URL = "http://127.0.0.1:8000";
 
 const STORAGE_KEY = "aegis_credit_prediction_history_v1";
 
